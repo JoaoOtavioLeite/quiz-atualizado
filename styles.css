@@ -1,0 +1,457 @@
+/* ...existing code... */
+
+:root{
+  --bg-1: linear-gradient(135deg,#E6F0FF 0%, #F6FBFF 100%);
+  --card:#ffffff;
+  --accent:#4f46e5; /* indigo */
+  --accent-2:#06b6d4; /* teal */
+  --muted:#6b7280;
+  --text:#0f172a;
+  --success:#16a34a;
+  --error:#dc2626;
+  --glass: rgba(255,255,255,0.6);
+  --radius:12px;
+  --shadow: 0 8px 30px rgba(15,23,42,0.08);
+  --field-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  --transition: 220ms cubic-bezier(.2,.9,.3,1);
+  --maxwidth:880px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 400px at 10% 10%, rgba(79,70,229,0.06), transparent),
+              radial-gradient(800px 300px at 90% 90%, rgba(6,182,212,0.04), transparent),
+              var(--bg-1);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:36px 18px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+/* Card */
+main{
+  width:100%;
+  max-width:var(--maxwidth);
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(15,23,42,0.04);
+}
+
+/* Header */
+h1{
+  margin:0 0 12px 0;
+  font-size:1.6rem;
+  letter-spacing:-0.01em;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+h1::before{
+  content:"🧠";
+  font-size:1.4rem;
+}
+
+/* Form layout */
+form{
+  margin-top:14px;
+  display:grid;
+  gap:18px;
+}
+fieldset{
+  border:1px solid rgba(15,23,42,0.06);
+  padding:16px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(250,250,252,0.6), rgba(255,255,255,0.4));
+  box-shadow:var(--field-shadow);
+}
+legend{font-weight:600;color:var(--muted)}
+
+/* Inputs */
+label{display:block;font-size:0.95rem;color:var(--muted);margin-bottom:6px}
+input[type="text"],
+input[type="number"],
+textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(15,23,42,0.08);
+  background:linear-gradient(180deg, #fff, #fcfcff);
+  outline:none;
+  transition:box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+  box-shadow:0 2px 6px rgba(2,6,23,0.02);
+  font-size:0.95rem;
+  color:var(--text);
+}
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus{
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 8px 24px rgba(79,70,229,0.08);
+  transform:translateY(-1px);
+}
+
+/* Small helper text and errors */
+.erro{
+  display:block;
+  margin-top:6px;
+  font-size:0.85rem;
+  color:var(--error);
+  min-height:18px;
+}
+.feedback{
+  margin-top:8px;
+  font-size:0.95rem;
+  min-height:20px;
+  transition:transform var(--transition), opacity var(--transition);
+  opacity:0.98;
+}
+
+/* feedback states */
+.feedback.correto{ color:var(--success); font-weight:600; animation:pop 400ms both }
+.feedback.errado{ color:var(--error); font-weight:600; animation:shake 420ms both }
+
+/* Buttons */
+.botoes{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+button{
+  cursor:pointer;
+  border:0;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  color:white;
+  transition:transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+}
+button[type="submit"]{
+  background:linear-gradient(90deg,var(--accent), var(--accent-2));
+}
+button[type="submit"]:hover{ transform:translateY(-3px); box-shadow:0 12px 30px rgba(79,70,229,0.12) }
+button[type="button"]{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid rgba(79,70,229,0.12);
+}
+button[type="button"]:hover{ background:rgba(79,70,229,0.04); transform:translateY(-2px) }
+
+/* Resultado box */
+#resultado{
+  margin-top:10px;
+  padding:12px;
+  border-radius:10px;
+  font-weight:600;
+  display:block;
+}
+#resultado.sucesso{ background:linear-gradient(180deg,#f0fff4,#f7fff8); color:var(--success); border:1px solid rgba(16,185,129,0.12) }
+#resultado.alerta{ background:linear-gradient(180deg,#fff7f6,#fff); color:var(--error); border:1px solid rgba(220,38,38,0.08) }
+
+/* Perguntas list */
+.pergunta{ padding:8px 0; border-bottom:1px dashed rgba(15,23,42,0.03) }
+.pergunta:last-child{ border-bottom:0 }
+
+/* Radio & Checkbox custom visuals */
+input[type="radio"], input[type="checkbox"]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:18px;
+  height:18px;
+  margin-right:8px;
+  border-radius:6px;
+  border:1.6px solid rgba(15,23,42,0.12);
+  display:inline-block;
+  vertical-align:middle;
+  position:relative;
+  transition:all var(--transition);
+  background:linear-gradient(180deg,#fff,#fbfdff);
+  box-shadow: 0 2px 4px rgba(2,6,23,0.03) inset;
+}
+input[type="radio"]{ border-radius:50% }
+label > input[type="radio"]:checked,
+label > input[type="checkbox"]:checked{
+  background: linear-gradient(180deg, rgba(79,70,229,0.95), rgba(6,182,212,0.9));
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(79,70,229,0.12), 0 0 0 6px rgba(79,70,229,0.06);
+}
+label{cursor:pointer; display:inline-flex; align-items:center; gap:6px; margin:6px 0;}
+
+/* Smaller screens */
+@media (max-width:640px){
+  main{ padding:18px }
+  h1{ font-size:1.25rem }
+  button{ padding:9px 12px }
+}
+
+/* Animations */
+@keyframes shake{
+  10%{ transform:translateX(-6px) }
+  30%{ transform:translateX(6px) }
+  50%{ transform:translateX(-4px) }
+  70%{ transform:translateX(4px) }
+  100%{ transform:translateX(0) }
+}
+@keyframes pop{
+  0%{ transform:scale(.93); opacity:0 }
+  60%{ transform:scale(1.03); opacity:1 }
+  100%{ transform:scale(1) }
+}
+
+/* Focus-visible for accessibility */
+:focus{
+  outline: none;
+}
+:focus-visible{
+  outline:3px solid rgba(79,70,229,0.12);
+  outline-offset:4px;
+  border-radius:8px;
+}
+
+/* Tiny helper for required inputs */
+input[required]{
+  box-shadow: 0 1px 0 0 rgba(79,70,229,0.02) inset;
+}
+
+/* Subtle floating hint when input is filled */
+input:not(:placeholder-shown):not(:focus){
+  transform:translateY(-1px);
+}
+```/* filepath: c:\Users\Pichau\OneDrive\Desktop\quiz\styles.css */
+/* ...existing code... */
+
+:root{
+  --bg-1: linear-gradient(135deg,#E6F0FF 0%, #F6FBFF 100%);
+  --card:#ffffff;
+  --accent:#4f46e5; /* indigo */
+  --accent-2:#06b6d4; /* teal */
+  --muted:#6b7280;
+  --text:#0f172a;
+  --success:#16a34a;
+  --error:#dc2626;
+  --glass: rgba(255,255,255,0.6);
+  --radius:12px;
+  --shadow: 0 8px 30px rgba(15,23,42,0.08);
+  --field-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  --transition: 220ms cubic-bezier(.2,.9,.3,1);
+  --maxwidth:880px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 400px at 10% 10%, rgba(79,70,229,0.06), transparent),
+              radial-gradient(800px 300px at 90% 90%, rgba(6,182,212,0.04), transparent),
+              var(--bg-1);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:36px 18px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+/* Card */
+main{
+  width:100%;
+  max-width:var(--maxwidth);
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(15,23,42,0.04);
+}
+
+/* Header */
+h1{
+  margin:0 0 12px 0;
+  font-size:1.6rem;
+  letter-spacing:-0.01em;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+h1::before{
+  content:"🧠";
+  font-size:1.4rem;
+}
+
+/* Form layout */
+form{
+  margin-top:14px;
+  display:grid;
+  gap:18px;
+}
+fieldset{
+  border:1px solid rgba(15,23,42,0.06);
+  padding:16px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(250,250,252,0.6), rgba(255,255,255,0.4));
+  box-shadow:var(--field-shadow);
+}
+legend{font-weight:600;color:var(--muted)}
+
+/* Inputs */
+label{display:block;font-size:0.95rem;color:var(--muted);margin-bottom:6px}
+input[type="text"],
+input[type="number"],
+textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(15,23,42,0.08);
+  background:linear-gradient(180deg, #fff, #fcfcff);
+  outline:none;
+  transition:box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+  box-shadow:0 2px 6px rgba(2,6,23,0.02);
+  font-size:0.95rem;
+  color:var(--text);
+}
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus{
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 8px 24px rgba(79,70,229,0.08);
+  transform:translateY(-1px);
+}
+
+/* Small helper text and errors */
+.erro{
+  display:block;
+  margin-top:6px;
+  font-size:0.85rem;
+  color:var(--error);
+  min-height:18px;
+}
+.feedback{
+  margin-top:8px;
+  font-size:0.95rem;
+  min-height:20px;
+  transition:transform var(--transition), opacity var(--transition);
+  opacity:0.98;
+}
+
+/* feedback states */
+.feedback.correto{ color:var(--success); font-weight:600; animation:pop 400ms both }
+.feedback.errado{ color:var(--error); font-weight:600; animation:shake 420ms both }
+
+/* Buttons */
+.botoes{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+button{
+  cursor:pointer;
+  border:0;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  color:white;
+  transition:transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+}
+button[type="submit"]{
+  background:linear-gradient(90deg,var(--accent), var(--accent-2));
+}
+button[type="submit"]:hover{ transform:translateY(-3px); box-shadow:0 12px 30px rgba(79,70,229,0.12) }
+button[type="button"]{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid rgba(79,70,229,0.12);
+}
+button[type="button"]:hover{ background:rgba(79,70,229,0.04); transform:translateY(-2px) }
+
+/* Resultado box */
+#resultado{
+  margin-top:10px;
+  padding:12px;
+  border-radius:10px;
+  font-weight:600;
+  display:block;
+}
+#resultado.sucesso{ background:linear-gradient(180deg,#f0fff4,#f7fff8); color:var(--success); border:1px solid rgba(16,185,129,0.12) }
+#resultado.alerta{ background:linear-gradient(180deg,#fff7f6,#fff); color:var(--error); border:1px solid rgba(220,38,38,0.08) }
+
+/* Perguntas list */
+.pergunta{ padding:8px 0; border-bottom:1px dashed rgba(15,23,42,0.03) }
+.pergunta:last-child{ border-bottom:0 }
+
+/* Radio & Checkbox custom visuals */
+input[type="radio"], input[type="checkbox"]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:18px;
+  height:18px;
+  margin-right:8px;
+  border-radius:6px;
+  border:1.6px solid rgba(15,23,42,0.12);
+  display:inline-block;
+  vertical-align:middle;
+  position:relative;
+  transition:all var(--transition);
+  background:linear-gradient(180deg,#fff,#fbfdff);
+  box-shadow: 0 2px 4px rgba(2,6,23,0.03) inset;
+}
+input[type="radio"]{ border-radius:50% }
+label > input[type="radio"]:checked,
+label > input[type="checkbox"]:checked{
+  background: linear-gradient(180deg, rgba(79,70,229,0.95), rgba(6,182,212,0.9));
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(79,70,229,0.12), 0 0 0 6px rgba(79,70,229,0.06);
+}
+label{cursor:pointer; display:inline-flex; align-items:center; gap:6px; margin:6px 0;}
+
+/* Smaller screens */
+@media (max-width:640px){
+  main{ padding:18px }
+  h1{ font-size:1.25rem }
+  button{ padding:9px 12px }
+}
+
+/* Animations */
+@keyframes shake{
+  10%{ transform:translateX(-6px) }
+  30%{ transform:translateX(6px) }
+  50%{ transform:translateX(-4px) }
+  70%{ transform:translateX(4px) }
+  100%{ transform:translateX(0) }
+}
+@keyframes pop{
+  0%{ transform:scale(.93); opacity:0 }
+  60%{ transform:scale(1.03); opacity:1 }
+  100%{ transform:scale(1) }
+}
+
+/* Focus-visible for accessibility */
+:focus{
+  outline: none;
+}
+:focus-visible{
+  outline:3px solid rgba(79,70,229,0.12);
+  outline-offset:4px;
+  border-radius:8px;
+}
+
+/* Tiny helper for required inputs */
+input[required]{
+  box-shadow: 0 1px 0 0 rgba(79,70,229,0.02) inset;
+}
+
+/* Subtle floating hint when input is filled */
+input:not(:placeholder-shown):not(:focus){
+  transform:translateY(-1px);
+}
